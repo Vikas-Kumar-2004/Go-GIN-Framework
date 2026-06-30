@@ -1,0 +1,62 @@
+version: "3.9"
+
+services:
+
+  # -------------------------------
+  # PostgreSQL Database Service
+  # -------------------------------
+  postgres:
+    image: postgres:14
+
+    # Custom container name
+    container_name: postgres
+
+    # Always restart container if it stops
+    restart: always
+
+    # Load environment variables from .env file
+    env_file:
+      - .env
+
+    # Port Mapping
+    # HOST_PORT : CONTAINER_PORT
+    ports:
+      - "5432:5432"
+
+    # Persist database data using Docker volume
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  # -------------------------------
+  # Golang Application Service
+  # -------------------------------
+  app:
+
+    # Build image using Dockerfile
+    # "." means current directory
+    build: .
+
+    # Custom container name
+    container_name: golang_ratelimiter
+
+    # Start postgres before app
+    depends_on:
+      - postgres
+
+    # Load environment variables
+    env_file:
+      - .env
+
+    # Port Mapping
+    ports:
+      - "8080:8080"
+
+    # Restart automatically
+    restart: always
+
+# -------------------------------
+# Named Volumes
+# Used for persistent DB storage
+# -------------------------------
+volumes:
+  pgdata:

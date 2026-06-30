@@ -1,0 +1,15 @@
+1. c *gin.Context have:  
+
+🔹 1. Request Data: c.Param("id") ,c.Query("name"), c.PostForm("name")   // form data ,c.BindJSON(&obj)     // JSON body
+
+🔹 2. Response Functions: c.JSON(200, data), c.IndentedJSON(200, data), c.String(200, "hello"), c.Status(404)
+
+🔹 3. Headers: c.GetHeader("Authorization"), c.Header("Content-Type", "application/json")
+🔹 4. Request & Response Objects: c.Request      // *http.Request   ,c.Writer       // http.ResponseWriter
+
+---------------------
+2. *gin.Engine:
+
+🔹 1. Router (URL → Handler mapping): router.GET("/albums", getAlbums)
+🔹 2. Middleware System: router.Use(LoggerMiddleware)
+🔹 3. HTTP Server: router.Run(":8080")
