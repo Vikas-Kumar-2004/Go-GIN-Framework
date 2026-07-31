@@ -1,7 +1,7 @@
 # -------------------------------
 # Build Stage
 # -------------------------------
-# Use lightweight Golang Alpine image
+# Use lightweight Golang Alpine image 
 FROM golang:1.26.2-alpine AS builder
 
 # Set working directory inside container
